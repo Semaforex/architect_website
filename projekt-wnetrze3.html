@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projekt Wnętrza 3 - Pracownia Architektoniczna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="project-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Logo">LOGO</a>
+      <nav class="main-nav" aria-label="Główna nawigacja">
+        <ul>
+          <li><a href="index.html#o-mnie">O mnie</a></li>
+          <li><a href="index.html#projekty">Projekty</a></li>
+          <li><a href="index.html#kontakt">Kontakt</a></li>
+        </ul>
+        <button class="nav-toggle" aria-expanded="false" aria-label="Otwórz menu"><span></span><span></span><span></span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="project-detail section">
+    <div class="container project-detail-inner">
+      <div class="project-header">
+        <h1>Projekt Wnętrza 3</h1>
+        <p class="project-lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer egestas, lorem ut dapibus rhoncus, lectus ligula posuere magna.</p>
+      </div>
+
+      <div class="project-meta">
+        <div><strong>Typ:</strong> Mieszkanie</div>
+        <div><strong>Metraż:</strong> 78 m²</div>
+        <div><strong>Rok:</strong> 2024</div>
+        <div><strong>Status:</strong> Zakończony</div>
+      </div>
+
+      <div class="project-hero-gallery" data-autoplay="true" data-interval="5300">
+        <div class="phg-track">
+          <figure class="phg-slide active" data-caption="Salon"><img src="images/projekty/wnetrze3/zdjecie1.jpg" alt="Salon" /></figure>
+          <figure class="phg-slide" data-caption="Sypialnia"><img src="images/projekty/wnetrze3/zdjecie2.jpg" alt="Sypialnia" /></figure>
+          <figure class="phg-slide" data-caption="Łazienka"><img src="images/projekty/wnetrze3/zdjecie3.jpg" alt="Łazienka" /></figure>
+        </div>
+        <button class="phg-arrow phg-prev" aria-label="Poprzednie zdjęcie">&#10094;</button>
+        <button class="phg-arrow phg-next" aria-label="Następne zdjęcie">&#10095;</button>
+        <div class="phg-dots" role="tablist" aria-label="Wybierz slajd"></div>
+      </div>
+
+      <article class="project-description">
+        <h2>Opis projektu</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Recusandae at repellat quisquam nulla tenetur voluptatibus mollitia pariatur reiciendis.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quam id, provident adipisci similique tempora doloribus tempore voluptates eius recusandae iure aut rem magni architecto alias laboriosam.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsa odit perspiciatis quidem rerum reprehenderit iste saepe.</p>
+      </article>
+
+      <div class="project-nav">
+        <a href="index.html#projekty" class="btn">&larr; Powrót do projektów</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Pracownia Architektoniczna. Wszelkie prawa zastrzeżone.</p>
+      <div class="social-links" aria-label="Media społecznościowe">
+        <a href="#" aria-label="Instagram" class="social-icon">IG</a>
+        <a href="#" aria-label="LinkedIn" class="social-icon">IN</a>
+        <a href="#" aria-label="Facebook" class="social-icon">FB</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const navToggle = document.querySelector('.nav-toggle');
+    const navList = document.querySelector('.main-nav ul');
+    navToggle.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', !expanded);
+      navList.classList.toggle('open');
+      document.body.classList.toggle('nav-open');
+    });
+  </script>
+  <script>
+    (function(){ if(document.querySelector('.project-hero-gallery') && !window.__PHG_INIT){ window.__PHG_INIT=true; const gAll=document.querySelectorAll('.project-hero-gallery'); gAll.forEach(gallery=>{ const track=gallery.querySelector('.phg-track'); const slides=[...gallery.querySelectorAll('.phg-slide')]; const prevBtn=gallery.querySelector('.phg-prev'); const nextBtn=gallery.querySelector('.phg-next'); const dotsWrap=gallery.querySelector('.phg-dots'); const autoplay=gallery.dataset.autoplay==='true'; const interval=parseInt(gallery.dataset.interval||'6000',10); let index=0; let timer; let paused=false; function createDots(){slides.forEach((_,i)=>{const b=document.createElement('button'); b.className='phg-dot'+(i===0?' active':''); b.type='button'; b.setAttribute('aria-label','Slajd '+(i+1)); b.addEventListener('click',()=> goTo(i)); dotsWrap.appendChild(b);});} function update(){track.style.transform=`translateX(-${index*100}%)`; slides.forEach((s,i)=> s.classList.toggle('active', i===index)); dotsWrap.querySelectorAll('.phg-dot').forEach((d,i)=> d.classList.toggle('active', i===index));} function goTo(i){ index=(i+slides.length)%slides.length; update(); restart(); } function next(){ goTo(index+1);} function prev(){ goTo(index-1);} function start(){ if(!autoplay) return; timer=setInterval(()=>{ if(!paused) next(); }, interval);} function stop(){ clearInterval(timer);} function restart(){ stop(); start(); } createDots(); start(); nextBtn.addEventListener('click', next); prevBtn.addEventListener('click', prev); gallery.addEventListener('mouseenter', ()=> paused=true); gallery.addEventListener('mouseleave', ()=> paused=false); function openLightbox(sl){ const lb=document.createElement('div'); lb.className='phg-lightbox'; const img=sl.querySelector('img').cloneNode(); const captionTxt=sl.dataset.caption||img.alt||''; const closeBtn=document.createElement('button'); closeBtn.className='phg-lightbox-close'; closeBtn.type='button'; closeBtn.setAttribute('aria-label','Zamknij podgląd'); closeBtn.innerHTML='&times;'; const cap=document.createElement('div'); cap.className='phg-caption'; cap.textContent=captionTxt; lb.appendChild(closeBtn); lb.appendChild(img); lb.appendChild(cap); document.body.appendChild(lb); function close(){ lb.remove(); } closeBtn.addEventListener('click', close); lb.addEventListener('click', e=>{ if(e.target===lb) close(); }); document.addEventListener('keydown', function esc(ev){ if(ev.key==='Escape'){ close(); document.removeEventListener('keydown', esc);} }); } slides.forEach(sl=> sl.addEventListener('click', ()=> openLightbox(sl))); }); } })();
+  </script>
+</body>
+</html>

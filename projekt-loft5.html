@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projekt Loftu 5 - Pracownia Architektoniczna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="project-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Logo">LOGO</a>
+      <nav class="main-nav" aria-label="Główna nawigacja">
+        <ul>
+          <li><a href="index.html#o-mnie">O mnie</a></li>
+          <li><a href="index.html#projekty">Projekty</a></li>
+          <li><a href="index.html#kontakt">Kontakt</a></li>
+        </ul>
+        <button class="nav-toggle" aria-expanded="false" aria-label="Otwórz menu"><span></span><span></span><span></span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="project-detail section">
+    <div class="container project-detail-inner">
+      <div class="project-header">
+        <h1>Projekt Loftu 5</h1>
+        <p class="project-lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer egestas, lorem ut dapibus rhoncus.</p>
+      </div>
+
+      <div class="project-meta">
+        <div><strong>Typ:</strong> Loft</div>
+        <div><strong>Metraż:</strong> 120 m²</div>
+        <div><strong>Rok:</strong> 2024</div>
+        <div><strong>Status:</strong> W trakcie</div>
+      </div>
+
+      <div class="project-gallery">
+        <figure class="project-photo">
+          <img src="images/projekty/loft5/zdjecie1.jpg" alt="Strefa dzienna" />
+          <figcaption>Strefa dzienna</figcaption>
+        </figure>
+        <figure class="project-photo">
+          <img src="images/projekty/loft5/zdjecie2.jpg" alt="Kuchnia" />
+          <figcaption>Kuchnia</figcaption>
+        </figure>
+        <figure class="project-photo">
+          <img src="images/projekty/loft5/zdjecie3.jpg" alt="Antresola" />
+          <figcaption>Antresola</figcaption>
+        </figure>
+      </div>
+
+      <article class="project-description">
+        <h2>Opis projektu</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Recusandae at repellat quisquam nulla tenetur voluptatibus mollitia pariatur reiciendis.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quam id, provident adipisci similique tempora doloribus tempore voluptates eius recusandae iure aut rem magni architecto alias laboriosam.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsa odit perspiciatis quidem rerum reprehenderit iste saepe.</p>
+      </article>
+
+      <div class="project-nav">
+        <a href="index.html#projekty" class="btn">&larr; Powrót do projektów</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Pracownia Architektoniczna. Wszelkie prawa zastrzeżone.</p>
+      <div class="social-links" aria-label="Media społecznościowe">
+        <a href="#" aria-label="Instagram" class="social-icon">IG</a>
+        <a href="#" aria-label="LinkedIn" class="social-icon">IN</a>
+        <a href="#" aria-label="Facebook" class="social-icon">FB</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const navToggle = document.querySelector('.nav-toggle');
+    const navList = document.querySelector('.main-nav ul');
+    navToggle.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', !expanded);
+      navList.classList.toggle('open');
+      document.body.classList.toggle('nav-open');
+    });
+  </script>
+  <script>
+    (function(){ const figs=document.querySelectorAll('.project-gallery .project-photo'); if(!figs.length) return; function open(fig){ const lb=document.createElement('div'); lb.className='phg-lightbox'; const img=fig.querySelector('img').cloneNode(); const caption=fig.querySelector('figcaption')?.textContent||img.alt||''; const closeBtn=document.createElement('button'); closeBtn.className='phg-lightbox-close'; closeBtn.type='button'; closeBtn.setAttribute('aria-label','Zamknij podgląd'); closeBtn.innerHTML='&times;'; const cap=document.createElement('div'); cap.className='phg-caption'; cap.textContent=caption; lb.appendChild(closeBtn); lb.appendChild(img); lb.appendChild(cap); document.body.appendChild(lb); function close(){ lb.remove(); } closeBtn.addEventListener('click', close); lb.addEventListener('click', e=>{ if(e.target===lb) close(); }); document.addEventListener('keydown', function esc(ev){ if(ev.key==='Escape'){ close(); document.removeEventListener('keydown', esc);} }); } figs.forEach(f=> f.addEventListener('click', ()=> open(f))); })();
+  </script>
+</body>
+</html>
